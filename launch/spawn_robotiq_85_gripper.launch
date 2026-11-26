@@ -1,12 +1,12 @@
 <launch>
   
-  <param name="robot_description" command = "$(find xacro)/xacro --inorder $(find robotiq_gripper)/urdf/robotiq_85_gripper.xacro" />
+  <param name="robot_description" command = "$(find xacro)/xacro --inorder $(find robotiq_85_gripper)/urdf/robotiq_85_gripper.xacro" />
   <!-- Read the joint value-->
     <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
     
     <!-- Visualization in Rviz-->
     <!--<node name="rviz" pkg="rviz" type="rviz" />-->
-    <node name="rviz" pkg="rviz" type="rviz" args= "-d $(find robotiq_gripper)/config/config.rviz" />
+    <node name="rviz" pkg="rviz" type="rviz" args= "-d $(find robotiq_85_gripper)/config/config.rviz" />
 
     <!-- Visualization of the use_gui for playing with joint-->
     <arg name="use_gui" default="true" />

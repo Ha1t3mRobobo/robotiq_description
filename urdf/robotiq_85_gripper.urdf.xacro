@@ -2,8 +2,8 @@
 
 
 <robot name="robotiq_85_gripper" xmlns:xacro="http://ros.org/wiki/xacro">
-    <xacro:include filename="$(find robotiq_gripper)/urdf/robotiq_85_gripper.transmission.xacro" />
-    <xacro:property name="pi" value="3.14159"/>
+    <!-- NOTE: uses xacro's built-in exact `pi`; ROS1 transmission/gazebo-classic plugins removed
+         (ros2_control joints are declared in the robot's ros2_control xacro instead). -->
     
 
     <xacro:macro name="robotiq_85_gripper" params="prefix parent *origin">
@@ -17,12 +17,12 @@
         <link name="${prefix}robotiq_85_base_link">
             <visual>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/visual/robotiq_85_base_link.dae"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/visual/robotiq_85_base_link.dae"/>
                 </geometry>
             </visual>
             <collision>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/collision/robotiq_85_base_link.stl"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/collision/robotiq_85_base_link.stl"/>
                 </geometry>
             </collision>
             <inertial>
@@ -54,12 +54,12 @@
         <link name="${prefix}robotiq_85_left_knuckle_link">
             <visual>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/visual/robotiq_85_knuckle_link.dae"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/visual/robotiq_85_knuckle_link.dae"/>
                 </geometry>
             </visual>
             <collision>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/collision/robotiq_85_knuckle_link.stl"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/collision/robotiq_85_knuckle_link.stl"/>
                 </geometry>
             </collision>
             <inertial>
@@ -74,12 +74,12 @@
         <link name="${prefix}robotiq_85_right_knuckle_link">
             <visual>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/visual/robotiq_85_knuckle_link.dae"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/visual/robotiq_85_knuckle_link.dae"/>
                 </geometry>
             </visual>
             <collision>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/collision/robotiq_85_knuckle_link.stl"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/collision/robotiq_85_knuckle_link.stl"/>
                 </geometry>
             </collision>
             <inertial>
@@ -91,13 +91,13 @@
             </inertial>
         </link>
 
-        <joint name="${prefix}robotiq_85_left_finger_joint" type="continuous">
+        <joint name="${prefix}robotiq_85_left_finger_joint" type="fixed">
             <parent link="${prefix}robotiq_85_left_knuckle_link"/>
             <child link="${prefix}robotiq_85_left_finger_link"/>
             <origin xyz="-0.00408552455 -0.03148604435 0.0" rpy="0 0 0" />
         </joint>
 
-        <joint name="${prefix}robotiq_85_right_finger_joint" type="continuous">
+        <joint name="${prefix}robotiq_85_right_finger_joint" type="fixed">
             <parent link="${prefix}robotiq_85_right_knuckle_link"/>
             <child link="${prefix}robotiq_85_right_finger_link"/>
             <origin xyz="-0.00408552455 -0.03148604435 0.0" rpy="0 0 0" />
@@ -106,12 +106,12 @@
         <link name="${prefix}robotiq_85_left_finger_link">
             <visual>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/visual/robotiq_85_finger_link.dae"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/visual/robotiq_85_finger_link.dae"/>
                 </geometry>
             </visual>
             <collision>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/collision/robotiq_85_finger_link.stl"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/collision/robotiq_85_finger_link.stl"/>
                 </geometry>
             </collision>
             <inertial>
@@ -126,12 +126,12 @@
         <link name="${prefix}robotiq_85_right_finger_link">
             <visual>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/visual/robotiq_85_finger_link.dae"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/visual/robotiq_85_finger_link.dae"/>
                 </geometry>
             </visual>
             <collision>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/collision/robotiq_85_finger_link.stl"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/collision/robotiq_85_finger_link.stl"/>
                 </geometry>
             </collision>
             <inertial>
@@ -164,12 +164,12 @@
         <link name="${prefix}robotiq_85_left_inner_knuckle_link">
             <visual>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/visual/robotiq_85_inner_knuckle_link.dae"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/visual/robotiq_85_inner_knuckle_link.dae"/>
                 </geometry>
             </visual>
             <collision>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/collision/robotiq_85_inner_knuckle_link.stl"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/collision/robotiq_85_inner_knuckle_link.stl"/>
                 </geometry>
             </collision>
             <inertial>
@@ -183,12 +183,12 @@
         <link name="${prefix}robotiq_85_right_inner_knuckle_link">
             <visual>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/visual/robotiq_85_inner_knuckle_link.dae"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/visual/robotiq_85_inner_knuckle_link.dae"/>
                 </geometry>
             </visual>
             <collision>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/collision/robotiq_85_inner_knuckle_link.stl"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/collision/robotiq_85_inner_knuckle_link.stl"/>
                 </geometry>
             </collision>
             <inertial>
@@ -222,12 +222,12 @@
         <link name="${prefix}robotiq_85_left_finger_tip_link">
             <visual>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/visual/robotiq_85_finger_tip_link.dae"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/visual/robotiq_85_finger_tip_link.dae"/>
                 </geometry>
             </visual>
             <collision>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/collision/robotiq_85_finger_tip_link.stl"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/collision/robotiq_85_finger_tip_link.stl"/>
                 </geometry>
             </collision>
             <inertial>
@@ -242,12 +242,12 @@
         <link name="${prefix}robotiq_85_right_finger_tip_link">
             <visual>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/visual/robotiq_85_finger_tip_link.dae"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/visual/robotiq_85_finger_tip_link.dae"/>
                 </geometry>
             </visual>
             <collision>
                 <geometry>
-                    <mesh filename="package://robotiq_gripper/meshes/collision/robotiq_85_finger_tip_link.stl"/>
+                    <mesh filename="package://robotiq_85_gripper/meshes/collision/robotiq_85_finger_tip_link.stl"/>
                 </geometry>
             </collision>
             <inertial>
@@ -259,7 +259,13 @@
             </inertial>
         </link>
         
-        <xacro:robotiq_85_gripper_transmission prefix="${prefix}" />
+        <!-- Tool centre point between the fingertips (no geometry), x = approach axis of the gripper -->
+        <joint name="${prefix}robotiq_85_tcp_joint" type="fixed">
+            <parent link="${prefix}robotiq_85_base_link"/>
+            <child link="${prefix}robotiq_85_tcp"/>
+            <origin xyz="0.145 0 0" rpy="0 0 0"/>
+        </joint>
+        <link name="${prefix}robotiq_85_tcp"/>
 
     </xacro:macro>
 </robot>
